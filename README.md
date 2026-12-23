@@ -1,26 +1,80 @@
-# Antonio the Bouncer — private AKAI MPC Sample selector candidate
+# Antonio the Bouncer
 
 ![Antonio the Bouncer splash, 320 × 240 enlarged 3×](docs/atb-splash-3x.png)
 
 *Native 320 × 240 splash, enlarged 3× without smoothing. [Original size](docs/atb-splash.png).*
 
-Independent local menu and config parser for the SD-card boot selector. The new selector logic and shell dispatcher are project code, not restored source from the earlier binary. The earlier selector source was not located. New hardware access and fixed-size glyph rendering reuse attributed EMUPLER GPL-3.0-or-later support described in PROVENANCE.md. No runtime EMUPLER installation is needed to show the selector.
+**One SD card. Pick what starts.**
 
-At card root use autorun.sh and sampleboot/. Place the AArch64 selector as sampleboot/atb; config is sampleboot/selector.cfg. Keep existing application layout. For EMUPLER, retain its unmodified installer autorun at sampleboot/emupler/autorun.sh and its sibling payload directory sampleboot/emupler/emupler/. Back up the entire old card and never merge other autorun layouts by guess.
+ATB is a boot menu for AKAI MPC Sample. Pick one of your already installed mods, or go straight to the original MPC interface. The entries are plain text, so you can change the menu without rebuilding anything.
 
-Up to eight newline-terminated rows: label|relative/autorun.sh|mode. Blank lines and lines beginning with # are supported. Label: up to 24 uppercase letters, digits, spaces or hyphens. Path: relative ASCII letters/digits, dot, underscore, hyphen or slash; each component must be nonempty and cannot equal dot or dot-dot. Paths and labels must be unique. Exactly one stock row: STOCK MPC|-|stock. start-stock reopens stock before handoff; stop-stock preserves the former ArpeggiGator handoff, with stock initially paused. The dispatcher validates, snapshots the tiny config and binary under /run, then confirms the stock executable has one of the two known supported firmware hashes before taking over the screen. No shell eval. The target must be an existing regular file under the card root with no symlink component. Bad config, missing app, selector failure, STOP, and 60 seconds with no selection fall back to stock.
+**Version 0.1.0 · Internal build 0.1.0.2 · Private preview**
 
-Controls: DATA turn/press, PADs in row order, STOP chooses the explicit stock row. The PAD 1–8 note assignments use the project’s existing MPC SAMPLE mapping. Pads use MIDI channel 10; DATA, PLAY, STOP and K3 use channel 1. Default: 1 SAMPQOL, 2 ARPEGGIGATOR, 3 SAMPLETERM, 4 EMUPLER, 5 STOCK MPC. This is a private candidate; confirm LCD, controls and stock takeover on target firmware with a verified backup before testing a production installation. Build externally with Zig 0.17.1 and LLVM strip: sh build.sh. Verified in the isolated MPC VM through manually invoked autorun: Pad 4 launched EMUPLER, Shift+B3 returned to stock, Pad 5 and STOP returned to stock, and K3 showed five distinct skins. Automatic power-on and physical hardware operation are not asserted by this VM test. A stop-stock child returning with any status causes an idempotent restart of stock; a successful start-stock child may manage stock asynchronously. No firmware, vendor game ROMs or any other app binary is part of the standalone source.
+> **Unofficial beta. Back up your entire SD card first.** ATB is an independent OSCILLUNE project, not affiliated with or endorsed by AKAI Professional. It is not firmware. Use at your own risk.
 
-The splash lasts about 1.25 seconds. Turning DATA or pressing DATA, PLAY or
-a supported pad dismisses the splash without launching a mod. STOP returns
-directly to stock. The launch timeout is unchanged. To regenerate the
-embedded bitmap from the supplied source image (Python 3 with Pillow):
-`python3 make-splash.py assets/antonio-splash.png splash-art.inc`.
+## Controls
 
-K3 (hardware MIDI CC 18) selects five stepped color skins: DISCO DADDY
-(default), PINK DRAMA, LAVENDER QUEER, GENDERFLUID, FABULOUS AF.
-The skin is session-only; the selector writes no preference to the card.
+| MPC control | Action |
+| --- | --- |
+| **Turn DATA** | Move through the menu. |
+| **Press DATA** (or **PLAY**) | Confirm the highlighted row. |
+| **Pads 1–8** | Choose the corresponding configured row. Pads without a row do nothing. |
+| **STOP** | Return to stock. If a mod selection is pending, STOP cancels it immediately. |
+| **K3** | Pick a color skin. K3 changes colors only and does not launch a mod. |
 
-Public version: **0.1.0**. The selector footer identifies the exact internal
-build. The selected-mod confirmation holds for about 800 ms. STOP cancels it immediately and returns to stock. Stock and failure paths have no added hold.
+The splash lasts about 1.25 seconds. Turning DATA or pressing DATA, PLAY, or a mapped pad dismisses it without launching anything. STOP skips straight to stock. After you select a mod, **YOU'RE ON THE LIST.** stays on screen for about 0.8 seconds. Stock and failure paths do not wait. If you leave the menu idle, it returns to stock after 60 seconds.
+
+K3 has five zones, from left to right: **Disco Daddy** (default), **Pink Drama**, **Lavender Queer**, **Genderfluid**, and **Fabulous AF**. Your choice lasts for the session; ATB does not write a color preference to the card.
+
+## Install on an existing mod card
+
+1. **Back up the whole card**, including your projects, samples, existing `autorun.sh`, and the contents of `sampleboot/`. Keep that backup off the card. If possible, test the new setup on a spare card first.
+2. Extract **`ATB-0.1.0.zip`** to a temporary folder, not directly onto your card. Check the three installation files against `DEPLOY-SHA256SUMS.txt` before copying.
+3. Put **`sampleboot/atb`** and **`sampleboot/selector.cfg`** into the existing `sampleboot/` folder. If either name already exists, back it up and compare before replacing it. **Do not replace, delete, or merge the entire `sampleboot/` folder.**
+4. Check that each configured app points to its own existing `autorun.sh`. Once the binary, config and app paths are in place, copy ATB's **`autorun.sh`** to the card root **last**. This is the one existing launch hook you intentionally switch over.
+5. Eject the card safely. With the MPC powered off, insert it and start the MPC. Check that you can return to stock before trying your mods.
+
+The archive contains only ATB and its documentation. **SAMPQOL, ArpeggiGator, SampleTERM, EMUPLER, firmware, ROMs and BIOS files are not included.** The mod entries are examples for the layout below; each app must be installed separately, and you must follow its own instructions. ATB does not patch firmware. The mods it launches are separate software and may behave differently.
+
+## Configure the menu
+
+Edit **`sampleboot/selector.cfg`** as plain text with a newline after the last row. Each ordinary row is **`LABEL|relative/path/autorun.sh|mode`**. The order sets the pad shortcuts. You can have up to eight rows total, including exactly one stock row. Blank lines and lines beginning with `#` are ignored.
+
+Default configuration:
+
+```text
+SAMPQOL|sampleboot/sampqol/autorun.sh|start-stock
+ARPEGGIGATOR|sampleboot/arpeggigator/autorun.sh|stop-stock
+SAMPLETERM|sampleboot/sampleterm/autorun.sh|start-stock
+EMUPLER|sampleboot/emupler/autorun.sh|start-stock
+STOCK MPC|-|stock
+```
+
+- **`start-stock`** starts the stock MPC service before handing off to the selected app. This is the default for SAMPQOL, SampleTERM and EMUPLER.
+- **`stop-stock`** hands off with stock stopped. This is used for ArpeggiGator in the default configuration. If that entry's script returns, ATB starts stock again.
+- **`STOCK MPC|-|stock`** is the default name for the required stock entry. It has no app path and returns to the original MPC interface.
+
+Labels must be unique, up to 24 uppercase letters, digits, spaces or hyphens. App paths must be unique and relative to the card root; use ASCII letters, digits, dots, underscores, hyphens and slashes. Empty path components, `.`, `..`, absolute paths and symlinks are rejected. For EMUPLER, retain `sampleboot/emupler/autorun.sh` and place its unchanged payload alongside it in **`sampleboot/emupler/emupler/`**. Do not copy the EMUPLER launcher over ATB's root launch hook.
+
+## Compatibility and recovery
+
+ATB checks the stock executable against two known firmware fingerprints before it takes over the screen: **1.3.0.12** and **1.4.0.8**. Those are recognized fingerprints, not a promise that every firmware image with those version numbers works. Physical ATB testing so far was on **1.4** only.
+
+| Build or test | What was verified |
+| --- | --- |
+| **0.1.0.1 · physical MPC** | The selector worked on the project card. ArpeggiGator, SampleTERM and EMUPLER launched; the mod confirmation was too brief. |
+| **0.1.0.2 · isolated MPC VM** | The mod confirmation held for 0.801 s before EMUPLER launched; Shift+B3 restored stock. A second run canceled the selection with STOP during the hold and returned to stock. The VM invoked `autorun.sh` manually, so this is not an automatic boot test. |
+| **0.1.0.2 · physical MPC** | Confirmation timing on physical hardware is pending. |
+| **SAMPQOL** | Included as a configurable default entry. Its launch was not independently verified in the VM. |
+
+An unknown firmware or invalid config leaves the stock interface alone. If a configured target is missing or a launch fails, ATB returns to stock rather than trying another app. If the menu never appears or you want the old setup back, **power off first**, remove the card and restore your known-good root `autorun.sh` and any selector files you replaced. Alternatively, power up without the mod card to use stock. There is no firmware reinstall step.
+
+## Source and credits
+
+The selector, dispatcher and supporting program code are **GPL-3.0-or-later**. The hardware access and pixel glyphs reuse attributed code from EMUPLER. The Antonio splash was generated for OSCILLUNE; the program license does not grant separate rights to reuse the artwork. See [LICENSE](LICENSE) and [PROVENANCE](PROVENANCE.md).
+
+To build the selector, run `sh build.sh` with Zig 0.17.1 and LLVM strip. To regenerate the embedded splash from the supplied image with Python and Pillow, run `python3 make-splash.py assets/antonio-splash.png splash-art.inc`.
+
+If ATB is useful to you, you can support OSCILLUNE on [Ko-fi](https://ko-fi.com/oscillune) or [GitHub Sponsors](https://github.com/sponsors/OSCILLUNE).
+
+<sub>Private documentation draft. Do not distribute this preview.</sub>
