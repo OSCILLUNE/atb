@@ -1,18 +1,49 @@
-# Antonio the Bouncer
+<div align="center">
+
+<a href="https://oscillune.github.io/"><img src="https://raw.githubusercontent.com/OSCILLUNE/emupler/main/media/oscillune-home.svg" alt="OSCILLUNE · Studio home" width="172" height="32"></a>
 
 <img src="docs/atb-splash-3x.png" width="480" alt="Antonio the Bouncer splash">
 
-*Native 320 × 240 splash, enlarged 3× without smoothing. [Original size](docs/atb-splash.png).*
+# Antonio the Bouncer
 
 **One SD card. Pick what starts.**
 
-ATB is a boot menu for AKAI MPC Sample. Pick one of your already installed mods, or go straight to the original MPC interface. The entries are plain text, so you can change the menu without rebuilding anything.
+A configurable boot menu for the AKAI MPC Sample.
+
+`MOD SELECTOR` · `DATA / PADS` · `FIVE COLOR SKINS` · `STOCK MPC`
 
 **Version 0.1.0 · Internal build 0.1.0.2 · Physical MPC tested**
 
+[Download ATB 0.1.0](https://github.com/OSCILLUNE/atb/releases/download/v0.1.0/ATB-0.1.0.zip) · [Release notes](https://github.com/OSCILLUNE/atb/releases/tag/v0.1.0) · [Corresponding source](https://github.com/OSCILLUNE/atb/archive/refs/tags/v0.1.0.zip)
+
+[Controls](#controls) · [Installation](#install-on-an-existing-mod-card) · [Configuration](#configure-the-menu) · [Compatibility](#compatibility-and-recovery) · [License](LICENSE)
+
+<a href="https://ko-fi.com/oscillune"><img src="https://raw.githubusercontent.com/OSCILLUNE/emupler/main/media/support-kofi.svg" alt="Support on Ko-fi" width="150" height="36"></a>&nbsp;&nbsp;<a href="https://github.com/sponsors/OSCILLUNE"><img src="https://raw.githubusercontent.com/OSCILLUNE/emupler/main/media/support-github.svg" alt="GitHub Sponsors" width="176" height="36"></a>
+
+</div>
+
 > **Unofficial beta. Back up your entire SD card first.** ATB is an independent OSCILLUNE project, not affiliated with or endorsed by AKAI Professional. It is not firmware. Use at your own risk.
 
-[Download ATB 0.1.0](https://github.com/OSCILLUNE/atb/releases/tag/v0.1.0) · [Corresponding source](https://github.com/OSCILLUNE/atb/archive/refs/tags/v0.1.0.zip)
+## What it does
+
+ATB is a boot menu for AKAI MPC Sample. Pick one of your already installed mods, or go straight to the original MPC interface. The entries are plain text, so you can change the menu without rebuilding anything.
+
+## Screenshots
+
+<div align="center">
+<table>
+<tr>
+<td align="center" width="50%"><img src="docs/atb-menu.png" width="320" alt="ATB menu with the Disco Daddy color skin and five configured entries"></td>
+<td align="center" width="50%"><img src="docs/atb-confirmation.png" width="320" alt="ATB confirmation screen: YOU'RE ON THE LIST."></td>
+</tr>
+<tr>
+<td align="center">Select a mod with DATA or the pads.</td>
+<td align="center">Confirmation before the selected mod launches.</td>
+</tr>
+</table>
+</div>
+
+Real 320 × 240 LCD captures from the isolated MPC VM test of internal build 0.1.0.2. The splash above is the native image enlarged 3× without smoothing ([original](docs/atb-splash.png)).
 
 ## Controls
 
@@ -78,3 +109,43 @@ The selector, dispatcher and supporting program code are **GPL-3.0-or-later**. T
 To build the selector, run `sh build.sh` with Zig 0.17.1 and LLVM strip. To regenerate the embedded splash from the supplied image with Python and Pillow, run `python3 make-splash.py assets/antonio-splash.png splash-art.inc`.
 
 If ATB is useful to you, you can support OSCILLUNE on [Ko-fi](https://ko-fi.com/oscillune) or [GitHub Sponsors](https://github.com/sponsors/OSCILLUNE).
+
+## Also by OSCILLUNE
+
+<table>
+<tr>
+<td align="center" width="50%"><a href="https://oscillune.github.io/emupler/"><img src="https://raw.githubusercontent.com/OSCILLUNE/emupler/main/media/emupler-catalog-cover.png" height="180" alt="Emupler"></a></td>
+<td align="center" width="50%"><a href="https://github.com/OSCILLUNE/hit-speed/blob/main/DOWNLOADS.md"><img src="https://raw.githubusercontent.com/OSCILLUNE/hit-speed/main/media/hit-speed-cover.jpeg" height="180" alt="HIT SPEED"></a></td>
+</tr>
+<tr>
+<td align="center">Retro game launcher and media tools for the AKAI MPC Sample. Load ROMs directly from your SD card.</td>
+<td align="center">An original PlayStation homebrew arcade racer with five courses, four drivers and an original soundtrack.</td>
+</tr>
+<tr>
+<td align="center"><a href="https://oscillune.github.io/emupler/">Website ↗</a></td>
+<td align="center"><a href="https://github.com/OSCILLUNE/hit-speed/blob/main/DOWNLOADS.md">Downloads ↗</a></td>
+</tr>
+<tr>
+<td align="center"><a href="https://github.com/OSCILLUNE/emupler">GitHub ↗</a></td>
+<td align="center"><a href="https://github.com/OSCILLUNE/hit-speed">GitHub ↗</a></td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td align="center" width="50%"><a href="https://oscillune.github.io/SampleTERM/"><img src="https://raw.githubusercontent.com/OSCILLUNE/SampleTERM/main/docs/assets/sampleterm-banner.webp" height="180" alt="SampleTERM"></a></td>
+<td align="center" width="50%"><a href="https://oscillune.github.io/ArpeggiGator/"><img src="https://raw.githubusercontent.com/OSCILLUNE/ArpeggiGator/main/assets/readme-user-banner.webp" height="180" alt="ArpeggiGator"></a></td>
+</tr>
+<tr>
+<td align="center">A pad-operated root Bash shell and on-device SampleCHECK diagnostics for the AKAI MPC Sample.</td>
+<td align="center">Nine musical engines for the AKAI MPC Sample, from arpeggios to generative melodies.</td>
+</tr>
+<tr>
+<td align="center"><a href="https://oscillune.github.io/SampleTERM/">Website ↗</a></td>
+<td align="center"><a href="https://oscillune.github.io/ArpeggiGator/">Website ↗</a></td>
+</tr>
+<tr>
+<td align="center"><a href="https://github.com/OSCILLUNE/SampleTERM">GitHub ↗</a></td>
+<td align="center"><a href="https://github.com/OSCILLUNE/ArpeggiGator">GitHub ↗</a></td>
+</tr>
+</table>
