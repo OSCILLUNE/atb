@@ -5,7 +5,7 @@
 
 ## Splash
 The supplied Antonio the Bouncer illustration was generated for OSCILLUNE with
-OpenAI image generation and is included for this private project review.
+OpenAI image generation and is included in this release.
 No blanket license for standalone reuse of the illustration is asserted here.
 The surrounding program retains its existing GPL license. The program's
 title overlay is rendered at 320×240 with the attributed pixel glyphs.

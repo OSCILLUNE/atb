@@ -1,6 +1,6 @@
 # Antonio the Bouncer
 
-![Antonio the Bouncer splash, 320 × 240 enlarged 3×](docs/atb-splash-3x.png)
+<img src="docs/atb-splash-3x.png" width="480" alt="Antonio the Bouncer splash">
 
 *Native 320 × 240 splash, enlarged 3× without smoothing. [Original size](docs/atb-splash.png).*
 
@@ -8,9 +8,11 @@
 
 ATB is a boot menu for AKAI MPC Sample. Pick one of your already installed mods, or go straight to the original MPC interface. The entries are plain text, so you can change the menu without rebuilding anything.
 
-**Version 0.1.0 · Internal build 0.1.0.2 · Private preview**
+**Version 0.1.0 · Internal build 0.1.0.2 · Physical MPC tested**
 
 > **Unofficial beta. Back up your entire SD card first.** ATB is an independent OSCILLUNE project, not affiliated with or endorsed by AKAI Professional. It is not firmware. Use at your own risk.
+
+[Download ATB 0.1.0](https://github.com/OSCILLUNE/atb/releases/tag/v0.1.0) · [Corresponding source](https://github.com/OSCILLUNE/atb/archive/refs/tags/v0.1.0.zip)
 
 ## Controls
 
@@ -64,7 +66,7 @@ ATB checks the stock executable against two known firmware fingerprints before i
 | --- | --- |
 | **0.1.0.1 · physical MPC** | The selector worked on the project card. ArpeggiGator, SampleTERM and EMUPLER launched; the mod confirmation was too brief. |
 | **0.1.0.2 · isolated MPC VM** | The mod confirmation held for 0.801 s before EMUPLER launched; Shift+B3 restored stock. A second run canceled the selection with STOP during the hold and returned to stock. The VM invoked `autorun.sh` manually, so this is not an automatic boot test. |
-| **0.1.0.2 · physical MPC** | Confirmation timing on physical hardware is pending. |
+| **0.1.0.2 · physical MPC** | The owner confirmed the card and software work correctly and approved this build. |
 | **SAMPQOL** | Included as a configurable default entry. Its launch was not independently verified in the VM. |
 
 An unknown firmware or invalid config leaves the stock interface alone. If a configured target is missing or a launch fails, ATB returns to stock rather than trying another app. If the menu never appears or you want the old setup back, **power off first**, remove the card and restore your known-good root `autorun.sh` and any selector files you replaced. Alternatively, power up without the mod card to use stock. There is no firmware reinstall step.
@@ -76,5 +78,3 @@ The selector, dispatcher and supporting program code are **GPL-3.0-or-later**. T
 To build the selector, run `sh build.sh` with Zig 0.17.1 and LLVM strip. To regenerate the embedded splash from the supplied image with Python and Pillow, run `python3 make-splash.py assets/antonio-splash.png splash-art.inc`.
 
 If ATB is useful to you, you can support OSCILLUNE on [Ko-fi](https://ko-fi.com/oscillune) or [GitHub Sponsors](https://github.com/sponsors/OSCILLUNE).
-
-<sub>Private documentation draft. Do not distribute this preview.</sub>
