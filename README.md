@@ -1,4 +1,7 @@
 # Antonio the Bouncer — private AKAI MPC Sample selector candidate
+
+![Antonio the Bouncer splash on a 320 × 240 display](docs/atb-splash.png)
+
 Independent local menu and config parser for the SD-card boot selector. The new selector logic and shell dispatcher are project code, not restored source from the earlier binary. The earlier selector source was not located. New hardware access and fixed-size glyph rendering reuse attributed EMUPLER GPL-3.0-or-later support described in PROVENANCE.md. No runtime EMUPLER installation is needed to show the selector.
 
 At card root use autorun.sh and sampleboot/. Place the AArch64 selector as sampleboot/atb; config is sampleboot/selector.cfg. Keep existing application layout. For EMUPLER, retain its unmodified installer autorun at sampleboot/emupler/autorun.sh and its sibling payload directory sampleboot/emupler/emupler/. Back up the entire old card and never merge other autorun layouts by guess.
