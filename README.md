@@ -31,7 +31,7 @@ ATB is a boot menu for AKAI MPC Sample. Pick one of your already installed mods,
 ## Screenshots
 
 <div align="center">
-<table>
+<table align="center">
 <tr>
 <td align="center" width="50%"><img src="docs/atb-menu.png" width="320" alt="ATB menu with the Disco Daddy color skin and five configured entries"></td>
 <td align="center" width="50%"><img src="docs/atb-confirmation.png" width="320" alt="ATB confirmation screen: YOU'RE ON THE LIST."></td>
@@ -112,7 +112,7 @@ If ATB is useful to you, you can support OSCILLUNE on [Ko-fi](https://ko-fi.com/
 
 ## Also by OSCILLUNE
 
-<table>
+<table align="center">
 <tr>
 <td align="center" width="50%"><a href="https://oscillune.github.io/emupler/"><img src="https://raw.githubusercontent.com/OSCILLUNE/emupler/main/media/emupler-catalog-cover.png" height="180" alt="Emupler"></a></td>
 <td align="center" width="50%"><a href="https://github.com/OSCILLUNE/hit-speed/blob/main/DOWNLOADS.md"><img src="https://raw.githubusercontent.com/OSCILLUNE/hit-speed/main/media/hit-speed-cover.jpeg" height="180" alt="HIT SPEED"></a></td>
@@ -131,7 +131,7 @@ If ATB is useful to you, you can support OSCILLUNE on [Ko-fi](https://ko-fi.com/
 </tr>
 </table>
 
-<table>
+<table align="center">
 <tr>
 <td align="center" width="50%"><a href="https://oscillune.github.io/SampleTERM/"><img src="https://raw.githubusercontent.com/OSCILLUNE/SampleTERM/main/docs/assets/sampleterm-banner.webp" height="180" alt="SampleTERM"></a></td>
 <td align="center" width="50%"><a href="https://oscillune.github.io/ArpeggiGator/"><img src="https://raw.githubusercontent.com/OSCILLUNE/ArpeggiGator/main/assets/readme-user-banner.webp" height="180" alt="ArpeggiGator"></a></td>
