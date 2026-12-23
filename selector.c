@@ -15,7 +15,7 @@
 #include <unistd.h>
 #include <errno.h>
 #ifndef SELECTOR_TITLE
-#define SELECTOR_TITLE "BUTLER BOY"
+#define SELECTOR_TITLE "BOUNCER"
 #endif
 static volatile sig_atomic_t active=1;
 static void stop(int s){(void)s;active=0;}
