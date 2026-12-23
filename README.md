@@ -1,6 +1,8 @@
 # Antonio the Bouncer — private AKAI MPC Sample selector candidate
 
-![Antonio the Bouncer splash on a 320 × 240 display](docs/atb-splash.png)
+![Antonio the Bouncer splash, 320 × 240 enlarged 3×](docs/atb-splash-3x.png)
+
+*Native 320 × 240 splash, enlarged 3× without smoothing. [Original size](docs/atb-splash.png).*
 
 Independent local menu and config parser for the SD-card boot selector. The new selector logic and shell dispatcher are project code, not restored source from the earlier binary. The earlier selector source was not located. New hardware access and fixed-size glyph rendering reuse attributed EMUPLER GPL-3.0-or-later support described in PROVENANCE.md. No runtime EMUPLER installation is needed to show the selector.
 
