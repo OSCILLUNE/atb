@@ -25,7 +25,7 @@ with tempfile.TemporaryDirectory() as td:
   b=base/name;b.mkdir();(b/'sampleboot').mkdir()
   (b/'autorun.sh').write_text(src.replace('/run/sampleboot.', str(b)+'/run-sampleboot.'))
   trace=b/'trace'
-  p=b/'sampleboot/sampleselect'
+  p=b/'sampleboot/butlerboy'
   p.write_text("""#!/bin/sh
 case "$1" in
 --validate) [ "$TEST_CASE" != invalid ]; exit $? ;;

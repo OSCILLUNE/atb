@@ -9,7 +9,7 @@ case "$stock_sha" in
   *) exit 0;;
 esac
 root=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P) || exit 0
-selector="$root/sampleboot/sampleselect"
+selector="$root/sampleboot/butlerboy"
 config="$root/sampleboot/selector.cfg"
 [ -f "$selector" ] && [ ! -L "$selector" ] && [ -f "$config" ] && [ ! -L "$config" ] || exit 0
 stock() { systemctl start ac50.service >/dev/null 2>&1 || true; }
