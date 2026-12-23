@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
 #define _XOPEN_SOURCE 700
 #include "menu.h"
+#include "mpc_midi.h"
 #include <stdio.h>
 #include <string.h>
 #include <sys/stat.h>
@@ -63,10 +64,15 @@ int resolve_row(const struct menu *m,int index,const char *root){
  printf("%s|%s\n",r->mode==START_STOCK?"start-stock":"stop-stock",buf);return 0;
 }
 int midi_event(int st,int a,int b,const struct menu*m,int *cursor){
- if(st==0xb0&&a==100&&b){*cursor=(*cursor+m->count+(b<=64?1:-1))%m->count;return 0;}
- if(st!=0x90||!b)return 0;
- if(a==81)return m->stock+1;
- if(a==111||a==82)return *cursor+1;
- if(a>=37&&a<37+m->count)return a-37+1;
+ if(st==ATB_CONTROL_CHANGE&&a==ATB_DATA_CC&&b){*cursor=(*cursor+m->count+(b<=64?1:-1))%m->count;return 0;}
+ if(!b)return 0;
+ if(st==ATB_BUTTON_ON){
+  if(a==ATB_STOP)return m->stock+1;
+  if(a==ATB_DATA_PRESS||a==ATB_PLAY)return *cursor+1;
+ }
+ if(st==ATB_PAD_ON){
+  int row=atb_pad_index(a);
+  if(row>=0&&row<m->count)return row+1;
+ }
  return 0;
 }

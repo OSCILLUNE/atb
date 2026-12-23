@@ -2,7 +2,8 @@
 #ifndef ATB_SKINS_H
 #define ATB_SKINS_H
 #include <stdint.h>
-enum { ATB_K3_CC=18, ATB_SKINS=5 };
+#include "mpc_midi.h"
+enum { ATB_SKINS=5 };
 struct skin { const char *name; uint32_t bg,normal,selected,ink,hit,muted,accent; };
 static const struct skin atb_skins[ATB_SKINS]={
  {"DISCO DADDY",    0x11192d,0x243450,0xdeb770,0xffefcf,0x21172c,0xdec393,0xe7bd70},
@@ -12,7 +13,7 @@ static const struct skin atb_skins[ATB_SKINS]={
  {"FABULOUS AF",    0x0d272a,0x1d3d43,0x9fe5da,0xe6fcfa,0x0d292d,0xbadee0,0xafe8e5}
 };
 static inline int atb_k3_event(int status,int a,int value,int *skin){
- if(status!=0xb0||a!=ATB_K3_CC||value<0||value>127)return 0;
+ if(status!=ATB_CONTROL_CHANGE||a!=ATB_K3_CC||value<0||value>127)return 0;
  int zone=value*ATB_SKINS/128;
  /* Two MIDI units of overlap keep a stepped knob from jittering at a boundary. */
  if(zone>*skin&&value<=(((*skin+1)*128+ATB_SKINS-1)/ATB_SKINS)+1)return 1;

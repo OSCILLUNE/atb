@@ -142,7 +142,7 @@ static int loop(const struct menu*m){
   for(ssize_t i=0;i<n&&!rc;i++){
    unsigned x=b[i];if(x>=0xf8)continue;
    if(x&128){status=x;half=0;continue;}
-   if(status!=0x90&&status!=0x80&&status!=0xb0)continue;
+   if(!atb_dispatch_status(status))continue;
    if(!half){a=x;half=1;continue;}
    half=0;
    if(splash_batch){

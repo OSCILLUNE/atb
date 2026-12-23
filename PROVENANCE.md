@@ -9,3 +9,8 @@ OpenAI image generation and is included for this private project review.
 No blanket license for standalone reuse of the illustration is asserted here.
 The surrounding program retains its existing GPL license. The program's
 title overlay is rendered at 320×240 with the attributed pixel glyphs.
+
+MPC input follows the project's existing EMUPLER 0.2.0.69 controller mapping
+(`controller_map.h`, `emupler_game_direct.c`, `pler_mpc.c`). Channel 10
+Pad 4 on note 82 was also confirmed by isolated MPC VM reproduction; note 82
+on channel 1 is PLAY and is routed separately.
