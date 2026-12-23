@@ -12,3 +12,10 @@ a supported pad dismisses the splash without launching a mod. STOP returns
 directly to stock. The launch timeout is unchanged. To regenerate the
 embedded bitmap from the supplied source image (Python 3 with Pillow):
 `python3 make-splash.py assets/antonio-splash.png splash-art.inc`.
+
+K3 (hardware MIDI CC 18) selects five stepped color skins: DISCO DADDY
+(default), PINK DRAMA, LAVENDER QUEER, GENDERFLUID, FABULOUS AF.
+The skin is session-only; the selector writes no preference to the card.
+
+Public version: **0.1.0**. The selector footer identifies the exact internal
+build. Short transition messages are drawn without adding a delay to handoff.
