@@ -3,6 +3,8 @@
 #include "menu.h"
 #include "hw.h"
 #include "pixel.h"
+#include "splash_policy.h"
+#include "splash-art.inc"
 #include <sound/asound.h>
 #include <sys/ioctl.h>
 #include <fcntl.h>
@@ -15,7 +17,7 @@
 #include <unistd.h>
 #include <errno.h>
 #ifndef SELECTOR_TITLE
-#define SELECTOR_TITLE "BOUNCER"
+#define SELECTOR_TITLE "ANTONIO THE BOUNCER"
 #endif
 static volatile sig_atomic_t active=1;
 static void stop(int s){(void)s;active=0;}
@@ -29,6 +31,22 @@ static void text(int x,int y,int scale,const char*s,uint32_t c){
   if(i>=0)for(int r=0;r<7;r++)for(int q=0;q<5;q++)if(glyphs[i][r]&(1<<(4-q)))box(x+q*scale,y+r*scale,scale,scale,c);
   if(*s=='-')box(x+scale,y+3*scale,3*scale,scale,c);
  }
+}
+static void splash_paint(void){
+ for(int y=0;y<240;y++)for(int x=0;x<320;x++){
+  unsigned px=atb_splash_rgb565[y*320+x];
+  unsigned r=px>>11,g=(px>>5)&63,b=px&31;
+  hw_fb[(size_t)y*hw_stride+x]=(((r<<3)|(r>>2))<<16)|(((g<<2)|(g>>4))<<8)|(b<<3)|(b>>2);
+ }
+ text(18,88,2,"ANTONIO",0xffe6af);
+ text(19,109,1,"THE",0xd7b878);
+ text(18,125,2,"BOUNCER",0xffe6af);
+ box(18,151,35,1,0xbd8e45);
+ text(18,165,1,"OSCILLUNE 2026",0xd8bc87);
+ hw_screen_flush(0,0,320,240);
+}
+static long elapsed_ms(struct timespec begin,struct timespec at){
+ return (at.tv_sec-begin.tv_sec)*1000L+(at.tv_nsec-begin.tv_nsec)/1000000L;
 }
 static void paint(const struct menu*m,int sel){
  box(0,0,320,240,0x101419);
@@ -61,24 +79,36 @@ static int midi(void){
 static int loop(const struct menu*m){
  int fd=midi();if(fd<0)return m->stock+1;
  if(hw_screen_open()<0){hw_midi_close(fd);return m->stock+1;}
- hw_install_stop_signals(stop);int status=0,a=0,half=0,cursor=0,rc=0;paint(m,cursor);
+ hw_install_stop_signals(stop);int status=0,a=0,half=0,cursor=0,rc=0,splash=1;
  struct timespec begin,at;
  if(clock_gettime(CLOCK_MONOTONIC,&begin)<0){hw_screen_close();hw_midi_close(fd);return m->stock+1;}
+ splash_paint();
  while(active&&!hw_screen_failed&&!rc){
-  if(clock_gettime(CLOCK_MONOTONIC,&at)<0||at.tv_sec-begin.tv_sec>=60)break;
-  struct pollfd p={fd,POLLIN,0};int ready=poll(&p,1,100);
+  if(clock_gettime(CLOCK_MONOTONIC,&at)<0)break;
+  long age=elapsed_ms(begin,at);
+  if(age>=60000)break;
+  if(splash&&age>=1250){splash=0;paint(m,cursor);}
+  struct pollfd p={fd,POLLIN,0};int ready=poll(&p,1,splash?25:100);
   if(ready<0&&errno==EINTR)continue;
   if(ready<0||(p.revents&(POLLERR|POLLHUP|POLLNVAL)))break;
   if(!(p.revents&POLLIN))continue;
   unsigned char b[64];ssize_t n=read(fd,b,sizeof b);
   if(n<0&&(errno==EAGAIN||errno==EINTR))continue;
   if(n<=0)break;
+  int splash_batch=splash;
   for(ssize_t i=0;i<n&&!rc;i++){
    unsigned x=b[i];if(x>=0xf8)continue;
    if(x&128){status=x;half=0;continue;}
    if(status!=0x90&&status!=0x80&&status!=0xb0)continue;
    if(!half){a=x;half=1;continue;}
-   half=0;int prev=cursor;rc=midi_event(status,a,x,m,&cursor);
+   half=0;
+   if(splash_batch){
+    enum splash_action action=splash_event(status,a,x,m->count);
+    if(action==SPLASH_STOCK)rc=m->stock+1;
+    else if(action==SPLASH_DISMISS&&splash){splash=0;paint(m,cursor);}
+    continue;
+   }
+   int prev=cursor;rc=midi_event(status,a,x,m,&cursor);
    if(cursor!=prev)paint(m,cursor);
   }
  }
