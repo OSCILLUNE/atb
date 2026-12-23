@@ -23,4 +23,4 @@ K3 (hardware MIDI CC 18) selects five stepped color skins: DISCO DADDY
 The skin is session-only; the selector writes no preference to the card.
 
 Public version: **0.1.0**. The selector footer identifies the exact internal
-build. Short transition messages are drawn without adding a delay to handoff.
+build. The selected-mod confirmation holds for about 800 ms. STOP cancels it immediately and returns to stock. Stock and failure paths have no added hold.

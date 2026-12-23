@@ -6,6 +6,7 @@
 #include "splash_policy.h"
 #include "skins.h"
 #include "version.h"
+#include "transition.h"
 #include "splash-art.inc"
 #include <sound/asound.h>
 #include <sys/ioctl.h>
@@ -125,43 +126,64 @@ static int loop(const struct menu*m){
  hw_install_stop_signals(stop);int status=0,a=0,half=0,cursor=0,rc=0,splash=1,skin=0;
  struct timespec begin,at;
  if(clock_gettime(CLOCK_MONOTONIC,&begin)<0){hw_screen_close();hw_midi_close(fd);return m->stock+1;}
+ struct transition pending={0};
  splash_paint();
  while(active&&!hw_screen_failed&&!rc){
   if(clock_gettime(CLOCK_MONOTONIC,&at)<0)break;
   long age=elapsed_ms(begin,at);
-  if(age>=60000)break;
+  if(!pending.row&&age>=60000){rc=m->stock+1;break;}
   if(splash&&age>=1250){splash=0;paint(m,cursor,skin);}
-  struct pollfd p={fd,POLLIN,0};int ready=poll(&p,1,splash?25:100);
+  struct pollfd p={fd,POLLIN,0};
+  int ready=poll(&p,1,pending.row?atb_transition_wait(&pending,age):splash?25:100);
+  if(!active||hw_screen_failed)break;
   if(ready<0&&errno==EINTR)continue;
   if(ready<0||(p.revents&(POLLERR|POLLHUP|POLLNVAL)))break;
-  if(!(p.revents&POLLIN))continue;
-  unsigned char b[64];ssize_t n=read(fd,b,sizeof b);
-  if(n<0&&(errno==EAGAIN||errno==EINTR))continue;
-  if(n<=0)break;
-  int splash_batch=splash;
-  for(ssize_t i=0;i<n&&!rc;i++){
-   unsigned x=b[i];if(x>=0xf8)continue;
-   if(x&128){status=x;half=0;continue;}
-   if(!atb_dispatch_status(status))continue;
-   if(!half){a=x;half=1;continue;}
-   half=0;
-   if(splash_batch){
-    enum splash_action action=splash_event(status,a,x,m->count);
-    if(action==SPLASH_STOCK)rc=m->stock+1;
-    else if(action==SPLASH_DISMISS&&splash){splash=0;paint(m,cursor,skin);}
-    continue;
+  if(p.revents&POLLIN){
+   unsigned char b[64];ssize_t n=read(fd,b,sizeof b);
+   if(n<0&&(errno==EAGAIN||errno==EINTR))continue;
+   if(n<=0)break;
+   int splash_batch=splash;
+   for(ssize_t i=0;i<n&&!rc&&active&&!hw_screen_failed;i++){
+    unsigned x=b[i];if(x>=0xf8)continue;
+    if(x&128){status=x;half=0;continue;}
+    if(!atb_dispatch_status(status))continue;
+    if(!half){a=x;half=1;continue;}
+    half=0;
+    if(pending.row){
+     if(atb_transition_cancel(&pending,status,a,x))rc=m->stock+1;
+     continue;
+    }
+    if(splash_batch){
+     enum splash_action action=splash_event(status,a,x,m->count);
+     if(action==SPLASH_STOCK)rc=m->stock+1;
+     else if(action==SPLASH_DISMISS&&splash){splash=0;paint(m,cursor,skin);}
+     continue;
+    }
+    int previous_skin=skin;
+    if(atb_k3_event(status,a,x,&skin)){if(skin!=previous_skin)paint(m,cursor,skin);continue;}
+    int prev=cursor,selected=midi_event(status,a,x,m,&cursor);
+    if(cursor!=prev)paint(m,cursor,skin);
+    if(selected==m->stock+1){rc=selected;continue;}
+    if(selected){
+     farewell(skin,1);
+     hw_screen_flush(0,0,320,240);
+     if(clock_gettime(CLOCK_MONOTONIC,&at)<0){rc=m->stock+1;continue;}
+     atb_transition_arm(&pending,selected,elapsed_ms(begin,at));
+    }
    }
-   int previous_skin=skin;
-   if(atb_k3_event(status,a,x,&skin)){if(skin!=previous_skin)paint(m,cursor,skin);continue;}
-   int prev=cursor;rc=midi_event(status,a,x,m,&cursor);
-   if(cursor!=prev)paint(m,cursor,skin);
+  }
+  /* Process queued input before committing a due choice: STOP wins the poll. */
+  if(!rc&&pending.row&&active&&!hw_screen_failed){
+   if(clock_gettime(CLOCK_MONOTONIC,&at)<0)break;
+   rc=atb_transition_ready(&pending,elapsed_ms(begin,at));
   }
  }
- if(active&&!hw_screen_failed){
-  farewell(skin,rc&&rc!=m->stock+1);
+ if(active&&!hw_screen_failed&&rc==m->stock+1){
+  farewell(skin,0);
   hw_screen_flush(0,0,320,240);
  }
- hw_screen_close();hw_midi_close(fd);return rc?rc:m->stock+1;
+ hw_screen_close();hw_midi_close(fd);
+ return active&&!hw_screen_failed&&rc?rc:m->stock+1;
 }
 int main(int argc,char**argv){
  struct menu m;if(argc==3&&!strcmp(argv[1],"--validate"))return load_menu(argv[2],&m)==0?0:64;
