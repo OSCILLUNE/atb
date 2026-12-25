@@ -115,7 +115,7 @@ If ATB is useful to you, you can support OSCILLUNE on [Ko-fi](https://ko-fi.com/
 <table align="center">
 <tr>
 <td align="center" width="50%"><a href="https://oscillune.github.io/emupler/"><img src="https://raw.githubusercontent.com/OSCILLUNE/emupler/main/media/emupler-catalog-cover.png" height="180" alt="Emupler"></a></td>
-<td align="center" width="50%"><a href="https://github.com/OSCILLUNE/hit-speed/blob/main/DOWNLOADS.md"><img src="https://raw.githubusercontent.com/OSCILLUNE/hit-speed/main/media/hit-speed-cover.jpeg" height="180" alt="HIT SPEED"></a></td>
+<td align="center" width="50%"><a href="https://oscillune.github.io/hit-speed/"><img src="https://raw.githubusercontent.com/OSCILLUNE/hit-speed/main/media/hit-speed-cover.jpeg" height="180" alt="HIT SPEED"></a></td>
 </tr>
 <tr>
 <td align="center">Retro game launcher and media tools for the AKAI MPC Sample. Load ROMs directly from your SD card.</td>
@@ -123,7 +123,7 @@ If ATB is useful to you, you can support OSCILLUNE on [Ko-fi](https://ko-fi.com/
 </tr>
 <tr>
 <td align="center"><a href="https://oscillune.github.io/emupler/">Website ↗</a></td>
-<td align="center"><a href="https://github.com/OSCILLUNE/hit-speed/blob/main/DOWNLOADS.md">Downloads ↗</a></td>
+<td align="center"><a href="https://oscillune.github.io/hit-speed/">Website ↗</a></td>
 </tr>
 <tr>
 <td align="center"><a href="https://github.com/OSCILLUNE/emupler">GitHub ↗</a></td>
