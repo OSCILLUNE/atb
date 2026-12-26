@@ -1,0 +1,3 @@
+# Artwork licensing and provenance
+
+The splash illustration (assets/antonio-splash.png) and its generated source include (splash-art.inc) were generated for OSCILLUNE with OpenAI image generation. To the extent of the project owner’s rights, OSCILLUNE licenses these project artwork inputs under GNU GPL-3.0-or-later, including permission to copy, modify, rebuild and redistribute them with or as part of the corresponding source and derived software. No assertion of exclusive statutory copyright or third-party rights warranty is made. The separate Gemini-generated theme recording is approved for distribution with the installer only and is not included in or licensed by this corresponding-source grant.

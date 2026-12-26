@@ -6,6 +6,7 @@
 extern uint32_t *hw_fb;
 extern int hw_stride;
 extern int hw_screen_failed;
+extern int hw_screen_retry_pending;
 int hw_screen_open(void); /* 0 on success; -1 with errno on failure */
 void hw_screen_flush(int x0, int y0, int x1, int y1); /* exclusive ends */
 void hw_screen_close(void);

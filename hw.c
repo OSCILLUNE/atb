@@ -9,6 +9,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <signal.h>
+#include <stdio.h>
 #include <stddef.h>
 #include <string.h>
 #include <sys/ioctl.h>
@@ -24,6 +25,7 @@ enum { CONNECTED = 1 };
 uint32_t *hw_fb;
 int hw_stride;
 int hw_screen_failed;
+int hw_screen_retry_pending;
 
 static int card = -1;
 static uint32_t connector, handle, fb_id;
@@ -32,6 +34,7 @@ static uint32_t saved_connectors[MAX_CONNECTORS];
 static size_t map_size;
 static void *mapping = MAP_FAILED;
 static int scanning, have_saved, use_modeset;
+static unsigned transient_flushes;
 
 static uint64_t address(void *p)
 {
@@ -174,6 +177,8 @@ int hw_screen_open(void)
     if (card >= 0)
         hw_screen_close();
     hw_screen_failed = 0;
+    transient_flushes = 0;
+    hw_screen_retry_pending=0;
     card = open("/dev/dri/card0", O_RDWR | O_CLOEXEC);
     if (card < 0)
         return -1;
@@ -234,6 +239,15 @@ static int clip(int value, int max)
     return value > max ? max : value;
 }
 
+static void flush_error(int error){
+    if ((error == EAGAIN || error == EBUSY) && ++transient_flushes <= 8) {
+        hw_screen_retry_pending=1;
+        fprintf(stderr,"ATB DRM transient errno=%d count=%u\n",error,transient_flushes);
+        return;
+    }
+    fprintf(stderr,"ATB DRM fatal errno=%d\n",error);
+    hw_screen_failed=1;hw_screen_retry_pending=0;
+}
 void hw_screen_flush(int x0, int y0, int x1, int y1)
 {
     if (!hw_fb || hw_screen_failed)
@@ -252,18 +266,20 @@ void hw_screen_flush(int x0, int y0, int x1, int y1)
         struct drm_mode_fb_dirty_cmd dirty = {
             .fb_id = fb_id, .num_clips = 1, .clips_ptr = address(&region),
         };
-        if (call(DRM_IOCTL_MODE_DIRTYFB, &dirty) == 0)
-            return;
+        if (call(DRM_IOCTL_MODE_DIRTYFB, &dirty) == 0) {
+            transient_flushes=0;hw_screen_retry_pending=0;return;
+        }
         /* Some SPI drivers expose no dirty callback. */
         if (errno != ENOSYS && errno != ENOTTY && errno != EOPNOTSUPP &&
             errno != EINVAL) {
-            hw_screen_failed = 1;
+            flush_error(errno);
             return;
         }
         use_modeset = 1;
     }
     if (call(DRM_IOCTL_MODE_SETCRTC, &scanout) < 0)
-        hw_screen_failed = 1;
+        flush_error(errno);
+    else {transient_flushes=0;hw_screen_retry_pending=0;}
 }
 
 void hw_screen_close(void)

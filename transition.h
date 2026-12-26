@@ -14,8 +14,4 @@ static inline int atb_transition_wait(const struct transition *t,long now){
 static inline int atb_transition_ready(const struct transition *t,long now){
  return t->row&&now>=t->deadline?t->row:0;
 }
-static inline int atb_transition_cancel(struct transition *t,int status,int a,int b){
- if(!t->row||status!=ATB_BUTTON_ON||a!=ATB_STOP||!b)return 0;
- t->row=0;return 1;
-}
 #endif

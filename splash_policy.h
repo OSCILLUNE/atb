@@ -5,7 +5,7 @@
 enum splash_action { SPLASH_IGNORE, SPLASH_DISMISS, SPLASH_STOCK };
 static inline enum splash_action splash_event(int status,int a,int b,int rows){
  if(!b)return SPLASH_IGNORE;
- if(status==ATB_BUTTON_ON&&a==ATB_STOP)return SPLASH_STOCK;
+ if(status==ATB_BUTTON_ON&&a==ATB_STOP)return SPLASH_IGNORE; /* music STOP does not select stock */
  if((status==ATB_CONTROL_CHANGE&&a==ATB_DATA_CC)||
     (status==ATB_BUTTON_ON&&(a==ATB_DATA_PRESS||a==ATB_PLAY)))return SPLASH_DISMISS;
  if(status==ATB_PAD_ON){
