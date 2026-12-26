@@ -4,6 +4,10 @@
 
 # Antonio the Bouncer
 
+<p align="center">
+<img src="docs/atb-hero-hires.jpg" width="480" alt="Antonio the Bouncer promotional artwork">
+</p>
+
 **One SD card. Pick what starts.**
 
 A configurable boot menu and local media player for the AKAI MPC Sample.
@@ -29,15 +33,12 @@ The menu is plain text; changing entries does not require rebuilding Antonio. No
 ## Screenshots
 
 <p align="center">
-<img src="docs/atb-splash.png" width="320" alt="Antonio splash">
-<img src="docs/atb-menu.png" width="320" alt="Boot selector">
-<img src="docs/atb-skins.png" width="320" alt="Alternative color skin">
-<img src="docs/atb-settings.png" width="320" alt="Selector settings">
-<img src="docs/atb-about.png" width="320" alt="About Antonio">
-<img src="docs/atb-player.png" width="320" alt="Optional Player spectrum">
+<img src="docs/atb-menu.png" width="250" alt="Boot selector">
+<img src="docs/atb-settings.png" width="250" alt="Selector settings">
+<img src="docs/atb-on-the-list.png" width="250" alt="Gold YOU’RE ON THE LIST confirmation screen">
 </p>
 
-Native LCD captures from the firmware VM.
+Native LCD captures from the firmware VM. The header is separate promotional artwork generated for OSCILLUNE using Gemini.
 
 ## Compatibility
 
